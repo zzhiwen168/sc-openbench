@@ -12,10 +12,11 @@ Principled, strictly leakage-free, deterministic single-cell & cytometry methods
 | `task_dimensionality_reduction` | `methods/global_densmap` | Intrinsic-Rank SVD + PaCMAP Init + Exact Full-Space Fuzzy-Graph Density & Global Distance Polish (`Global-DensMAP`) | `openproblems-bio/task_dimensionality_reduction#31` |
 | `task_batch_integration` | `methods/harmony_eb_graph` | Unsupervised Tri-Output (`[feature, embedding, graph]`) Biological-Covariate EB + Linear Batch-Orthogonalized Harmony + Distance-Gated Fuzzy Graph (`HarmonyEB-Graph`) | `openproblems-bio/task_batch_integration#132` |
 | `task_cyto_batch_integration` | `methods/cyto_anchor_spline` | Smooth Anchor Monotonic PCHIP Spline + Marker-Role-Aware Hierarchical Soft-Cluster EB (`AnchorSpline-EB`) | `openproblems-bio/task_cyto_batch_integration#156` |
+| `task_spatial_decomposition` | `methods/platform_nb_deconv` | Thinning-Invariant Cumulant Negative-Binomial EM + Empirical-Bayes Platform Debiasing (`PlatformNB-Deconv`) | `openproblems-bio/task_spatial_decomposition#9` |
+| `task_grn_inference` | `grn_methods/spectral_copula_grn` | Block-Schur Stabilized TF-Conditional Partial Regression + Spectral kNN Denoising + Blom Gaussian-Copula + Signed Hybrid-CLR (`SpectralCopula-GRN`) | `openproblems-bio/task_grn_inference#141` |
 
-Additional active modules in `core/`:
-- `core/spatial_deconv_nb.py`: `PlatformNB-Deconv` (`task_spatial_decomposition`)
-- `core/label_projection_scarches_v2.py`: `ScArchesRankHybrid-v2` (`task_label_projection`)
+Additional active research prototypes in `core/`:
+- `core/label_projection_semi_harmony.py` & `core/label_projection_scarches_v2.py`: `task_label_projection` research prototypes (held pending confirmation)
 
 ## Design Principles
 1. **Zero Data Leakage**: Every preprocessing step, hyperparameter grid, and class-prior adjustment is calibrated strictly inside training/reference folds or via strictly unsupervised operators.

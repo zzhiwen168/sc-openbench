@@ -12,6 +12,7 @@ import scipy.sparse as sp
 
 from core.batch_integration_harmony_eb import fit_harmony_eb_graph
 from core.cyto_anchor_spline import fit_cyto_anchor_spline
+from core.grn_spectral_copula import infer_spectral_copula_grn
 from core.predict_modality_sparse_ridge import HybridMultiModalKernelPM
 from core.spatial_deconv_nb import fit_platform_nb_deconv
 from core.svg_spectral_gp import score_spectral_gp_svg
@@ -96,3 +97,29 @@ def test_platform_nb_deconv_determinism():
     assert np.isfinite(p1).all()
     assert float(np.abs(p1.sum(axis=1) - 1.0).max()) < 1e-6
     assert float(np.abs(p1 - p2).max()) == 0.0
+
+
+def test_spectral_copula_grn_determinism_and_sign():
+    import anndata as ad
+    import pandas as pd
+
+    rng = np.random.RandomState(5)
+    n, n_tfs, g = 240, 12, 50
+    X = rng.normal(0.0, 1.0, size=(n, g)).astype(np.float32)
+    # Inject strong positive TF0 -> G15 and negative TF1 -> G16 causal edges
+    X[:, 15] = 2.0 * X[:, 0] + 0.3 * rng.normal(size=n).astype(np.float32)
+    X[:, 16] = -2.0 * X[:, 1] + 0.3 * rng.normal(size=n).astype(np.float32)
+    genes = [f"TF{i}" for i in range(n_tfs)] + [f"G{i}" for i in range(n_tfs, g)]
+    adata = ad.AnnData(X=X, var=pd.DataFrame(index=genes))
+    adata.layers["lognorm"] = X
+    tf_all = np.array(genes[:n_tfs])
+    n1 = infer_spectral_copula_grn(adata, tf_all, max_n_links=300, seed=0)
+    n2 = infer_spectral_copula_grn(adata, tf_all, max_n_links=300, seed=0)
+    assert len(n1) == 300
+    assert (n1["source"].values == n2["source"].values).all()
+    assert (n1["target"].values == n2["target"].values).all()
+    assert float(np.abs(n1["weight"].values - n2["weight"].values).max()) == 0.0
+    pos_w = n1[(n1["source"] == "TF0") & (n1["target"] == "G15")]["weight"].values
+    neg_w = n1[(n1["source"] == "TF1") & (n1["target"] == "G16")]["weight"].values
+    assert len(pos_w) == 1 and pos_w[0] > 0.0
+    assert len(neg_w) == 1 and neg_w[0] < 0.0
