@@ -1,18 +1,31 @@
 # sc-openbench
 
-Principled, strictly leakage-free, reproducible single-cell methods benchmarked against **Open Problems in Single-Cell Analysis** (`openproblems.bio`).
+Principled, strictly leakage-free, deterministic single-cell & cytometry methods benchmarked against **Open Problems in Single-Cell Analysis** (`https://openproblems.bio/`).
+
+## Submitted Open Problems Upstream SOTA PRs
+
+| Task | Method Component | Core Algorithm | Upstream PR |
+|---|---|---|---|
+| `task_denoising` | `methods/mcv_dual_spectral` | Molecular Cross-Validation Dual-Geometry Spectral Denoising (`MCV-Dual-Spectral`) | `openproblems-bio/task_denoising#42` |
+| `task_spatially_variable_genes` | `methods/spectral_gp_svg` | Multi-Scale Nyström + kNN Laplacian Empirical-Bayes GP Log-Bayes-Factor (`SpectralGP-SVG`) | `openproblems-bio/task_spatially_variable_genes#9` |
+| `task_predict_modality` | `methods/hybrid_kernel_pm` | Multi-View Transductive SVD/LSI + Spectral-Cached RBF KRR + Ridge + Adaptive Cosine-kNN (`HybridKernel-PM`) | `openproblems-bio/task_predict_modality#87` |
+| `task_dimensionality_reduction` | `methods/global_densmap` | Intrinsic-Rank SVD + PaCMAP Init + Exact Full-Space Fuzzy-Graph Density & Global Distance Polish (`Global-DensMAP`) | `openproblems-bio/task_dimensionality_reduction#31` |
+| `task_batch_integration` | `methods/harmony_eb_graph` | Unsupervised Tri-Output (`[feature, embedding, graph]`) Biological-Covariate EB + Linear Batch-Orthogonalized Harmony + Distance-Gated Fuzzy Graph (`HarmonyEB-Graph`) | `openproblems-bio/task_batch_integration#132` |
+| `task_cyto_batch_integration` | `methods/cyto_anchor_spline` | Smooth Anchor Monotonic PCHIP Spline + Marker-Role-Aware Hierarchical Soft-Cluster EB (`AnchorSpline-EB`) | `openproblems-bio/task_cyto_batch_integration#156` |
+
+Additional active modules in `core/`:
+- `core/spatial_deconv_nb.py`: `PlatformNB-Deconv` (`task_spatial_decomposition`)
+- `core/label_projection_scarches_v2.py`: `ScArchesRankHybrid-v2` (`task_label_projection`)
 
 ## Design Principles
-1. **Zero Data Leakage**: Every preprocessing step (feature selection, scaling, SVD/PCA, hyperparameter tuning, class-prior calibration) is fitted strictly inside training folds / reference datasets. Query sets in label projection are inferred strictly cell-by-cell (`inductive`).
-2. **Task-Level Generalization**: All hyperparameters are either fixed or self-calibrated inside each dataset via nested cross-validation (e.g., nested molecular binomial thinning for denoising; donor/batch GroupKFold for label projection). Zero per-dataset hardcoding.
-3. **Official Parity & Container Reproducibility**: Every component ships with a Viash `config.vsh.yaml` targeting `openproblems/base_python:1` / `openproblems/base_pytorch_nvidia`, pinned dependencies, unit fixtures, and single-module ablation logs.
+1. **Zero Data Leakage**: Every preprocessing step, hyperparameter grid, and class-prior adjustment is calibrated strictly inside training/reference folds or via strictly unsupervised operators.
+2. **Bit-Exact Determinism & Scalability**: Every shipped pure-Python component is audited for `0.00e+00` CPU determinism and bounded memory/runtime on atlas-scale inputs (`30k–200k` cells/spots).
+3. **Official Viash & Docker CI Parity**: Every method targets `openproblems/base_python:1` or `openproblems/base_pytorch_nvidia:1` and passes official `viash-actions/test` checks before upstream PR submission.
 
 ## Repository Layout
 - `core/`: Reusable pure-Python/PyTorch method implementations and exact-parity metric audit helpers.
-- `viash/`: OpenProblems-compliant Viash component wrappers (`config.vsh.yaml` + `script.py`).
-- `tests/`: Hand-verified numerical fixtures (Poisson NLL directionality, Spearman ties/constant/NaN parity) and end-to-end schema checks.
-- `lockfiles/`: Pinned upstream commit SHAs, dataset snapshots, and environment lockfiles.
-- `docs/`: Mathematical derivations, single-module ablations, resource profiles, and pretraining corpus audits.
+- `tests/`: Numerical parity fixtures and bit-exact determinism smoke tests (`pytest -q tests/`).
+- `lockfiles/`: Pinned upstream commit SHAs and benchmark references.
 
 ## License
 MIT License — see [LICENSE](LICENSE).

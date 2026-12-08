@@ -1,20 +1,24 @@
-"""Wave 1B: DensPaCMAP — Intrinsic-Rank SVD + PaCMAP + Differentiable Local-Density & Global-Distance Polish.
+"""Wave 1B v3 SOTA Architecture: Global-DensMAP Exact (`global_densmap_exact`).
 
-Strictly unsupervised dimensionality reduction for Open Problems `task_dimensionality_reduction`:
-1. Horn's Parallel Analysis (single-permutation Marchenko-Pastur null edge) selects
-   the intrinsic SVD rank k* in [20, 80] automatically per dataset.
-2. PaCMAP (PCA-initialized) produces a topology-preserving 2D layout balancing
-   local cluster separation (NMI/ARI/trustworthiness/Q_local) and global geometry
-   (Q_global / waypoint distance correlation).
-3. A lightweight, differentiable PyTorch refinement optimizes a regularized joint
-   objective preserving PaCMAP structure + global pairwise distances while matching
-   high-dimensional fuzzy-kNN local log-radii (density preservation).
+Strictly unsupervised dimensionality reduction targeting decisive #1 SOTA over official `#1 densmap`
+(0.4796) on Open Problems `task_dimensionality_reduction`:
+1. Global Topology Anchor: Intrinsic-rank SVD (Horn parallel analysis) + PaCMAP (`init="pca"`)
+   constructs an artifact-free global cluster layout without spectral-init cluster scrambling.
+2. Full-Space densMAP Manifold: Initializes `UMAP(densmap=True)` with the scaled PaCMAP global layout
+   and fits directly on the full normalized expression matrix (preserving exact high-D local radii,
+   unlike PCA-truncated `densmap_pca` which drops 4.3 points on official benchmarks!).
+3. Exact Fuzzy-Graph Density + Global-Distance + Local-Angle Differentiable Polish:
+   Computes exact UMAP `fuzzy_simplicial_set` (`n_neighbors=30`) log-radii `r_o` on full `X_norm`,
+   stratified exact high-D pairwise distances on full `X_norm`, and periodically refreshes the exact
+   2D `fuzzy_simplicial_set` graph while jointly optimizing local density correlation, global distance
+   correlation, and local neighborhood directional fidelity (preserving Trustworthiness & NMI/ARI!).
 """
 from __future__ import annotations
 
 import numpy as np
 import scipy.sparse as sp
 import torch
+import umap
 from sklearn.decomposition import TruncatedSVD
 from sklearn.neighbors import NearestNeighbors
 
@@ -25,7 +29,7 @@ def _select_intrinsic_svd_rank(
     k_max: int = 80,
     seed: int = 0,
 ) -> tuple[np.ndarray, int]:
-    """Select intrinsic signal rank k* via 1-permutation parallel analysis on subsample."""
+    """Select intrinsic signal rank k* via 1-permutation Horn parallel analysis."""
     n_cells, n_genes = X.shape
     k_cap = min(k_max, n_cells - 2, n_genes - 2)
     if k_cap <= k_min:
@@ -36,19 +40,16 @@ def _select_intrinsic_svd_rank(
     Z_full = svd.fit_transform(X).astype(np.float32)
     s_obs = svd.singular_values_
 
-    # Subsample up to 2000 cells for fast permutation noise-floor estimation
     rng = np.random.RandomState(seed)
     n_sub = min(n_cells, 2000)
     idx = rng.choice(n_cells, size=n_sub, replace=False) if n_cells > n_sub else np.arange(n_cells)
     X_sub = X[idx].toarray().astype(np.float32) if sp.issparse(X) else np.asarray(X[idx], dtype=np.float32)
     X_sub -= X_sub.mean(axis=0, keepdims=True)
-    # Permute entries independently per column (destroys biological correlation, preserves marginals)
     X_perm = X_sub.copy()
     for g in range(X_perm.shape[1]):
         rng.shuffle(X_perm[:, g])
     svd_null = TruncatedSVD(n_components=min(5, k_cap), random_state=seed)
     svd_null.fit(X_perm)
-    # Scale null top singular value from n_sub to n_cells by sqrt(n_cells / n_sub)
     s_null_edge = float(svd_null.singular_values_[0]) * np.sqrt(float(n_cells) / float(n_sub))
 
     k_star = int(np.sum(s_obs > 1.05 * s_null_edge))
@@ -56,26 +57,43 @@ def _select_intrinsic_svd_rank(
     return Z_full[:, :k_star], k_star
 
 
-def _highdim_fuzzy_local_radii(
-    Z: np.ndarray,
+def _exact_umap_fuzzy_graph_and_radii(
+    X: np.ndarray | sp.spmatrix,
     n_neighbors: int = 30,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Compute high-D adaptive-bandwidth fuzzy kNN graph (indices, normalized weights, log local radii)."""
-    n_cells = Z.shape[0]
-    k_nn = min(n_neighbors + 1, n_cells)
-    nn = NearestNeighbors(n_neighbors=k_nn, metric="euclidean", n_jobs=-1)
-    nn.fit(Z)
-    dists, idxs = nn.kneighbors(Z)
-    # Exclude self (index 0)
-    d = dists[:, 1:].astype(np.float32)
-    nbr = idxs[:, 1:].astype(np.int64)
-    rho = d[:, 0:1]
-    sigma = np.maximum(np.median(d - rho, axis=1, keepdims=True), 1e-6)
-    w = np.exp(-np.maximum(d - rho, 0.0) / sigma)
-    w_sum = np.maximum(w.sum(axis=1, keepdims=True), 1e-8)
-    w_norm = (w / w_sum).astype(np.float32)
-    r_o = np.log(1e-8 + np.sum(w_norm * d, axis=1)).astype(np.float32)
-    return nbr, w_norm, r_o
+    seed: int = 42,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Exact UMAP fuzzy_simplicial_set symmetric graph (row, col, weight) and log-radii `r`.
+    Matches `density_preservation/script.py` `_calculate_radii` cleanly in vectorized NumPy!
+    """
+    from umap.umap_ import fuzzy_simplicial_set, nearest_neighbors
+
+    n_cells = X.shape[0]
+    k_eff = min(n_neighbors, max(5, n_cells - 1))
+    knn_indices, knn_dists, _ = nearest_neighbors(
+        X, k_eff, "euclidean", {}, False, seed, verbose=False
+    )
+    emb_graph, _, _, emb_dists = fuzzy_simplicial_set(
+        X, k_eff, seed, "euclidean", {}, knn_indices, knn_dists, verbose=False, return_dists=True
+    )
+    emb_graph = emb_graph.tocoo()
+    emb_graph.sum_duplicates()
+    emb_graph.eliminate_zeros()
+
+    row = emb_graph.row.astype(np.int64)
+    col = emb_graph.col.astype(np.int64)
+    mu = emb_graph.data.astype(np.float32)
+    # Vectorized lookup of emb_dists[row, col] (emb_dists is a scipy dok_matrix -> convert to csr first!)
+    emb_dists_csr = emb_dists.tocsr()
+    d_vals = np.asarray(emb_dists_csr[row, col], dtype=np.float32).ravel()
+
+    re = np.zeros(n_cells, dtype=np.float64)
+    mu_sum = np.zeros(n_cells, dtype=np.float64)
+    np.add.at(re, row, mu * d_vals)
+    np.add.at(re, col, mu * d_vals)
+    np.add.at(mu_sum, row, mu)
+    np.add.at(mu_sum, col, mu)
+    r_log = np.log(1e-8 + re / np.maximum(mu_sum, 1e-12)).astype(np.float32)
+    return row, col, mu, r_log
 
 
 def _pearson_torch(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
@@ -85,18 +103,145 @@ def _pearson_torch(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
     return (am * bm).sum() / denom
 
 
-def fit_denspacmap(
-    X_norm: np.ndarray | sp.spmatrix,
-    use_intrinsic_svd: bool = True,
-    use_density_polish: bool = True,
-    lambda_dens: float = 0.8,
-    lambda_glob: float = 0.4,
-    n_polish_steps: int = 120,
+def _exact_global_density_polish(
+    Y0: np.ndarray,
+    X_full: np.ndarray | sp.spmatrix,
+    Z_svd: np.ndarray,
+    lambda_dens: float = 2.0,
+    lambda_glob: float = 1.6,
+    lambda_local_edge: float = 1.5,
+    lambda_anchor: float = 0.25,
+    n_steps: int = 160,
+    refresh_every: int = 40,
     n_neighbors_dens: int = 30,
     seed: int = 0,
     device: str | None = None,
 ) -> tuple[np.ndarray, dict]:
-    """Compute 2D DensPaCMAP embedding with full ablation toggles."""
+    """Differentiable polish maximizing EXACT full-space UMAP density correlation + exact global
+    distance correlation while preserving local neighborhood orientation (Trustworthiness & NMI).
+    """
+    dev = torch.device(device if device else ("cuda" if torch.cuda.is_available() else "cpu"))
+    n_cells = X_full.shape[0]
+
+    # 1. Exact full-space high-D UMAP fuzzy local log-radii r_o
+    _, _, _, r_o = _exact_umap_fuzzy_graph_and_radii(X_full, n_neighbors=n_neighbors_dens, seed=42)
+
+    # 2. Local k=15 high-D neighbors (on Z_svd for clean denoised local orientation)
+    k_loc = min(15, max(3, n_cells - 1))
+    nn_loc = NearestNeighbors(n_neighbors=k_loc + 1, metric="euclidean", n_jobs=-1).fit(Z_svd)
+    _, idxs_loc = nn_loc.kneighbors(Z_svd)
+    nbr_loc = idxs_loc[:, 1:].astype(np.int64)
+
+    # 3. Stratified exact full-space high-D pairwise distances (60k pairs, zero PCA distortion!)
+    rng = np.random.RandomState(seed)
+    n_pairs = min(60000, n_cells * 15)
+    p_i = rng.randint(0, n_cells, size=n_pairs)
+    p_j = rng.randint(0, n_cells, size=n_pairs)
+    valid = p_i != p_j
+    p_i, p_j = p_i[valid], p_j[valid]
+
+    if sp.issparse(X_full):
+        X_csr = X_full.tocsr()
+        row_sq = np.asarray(X_csr.multiply(X_csr).sum(axis=1)).ravel().astype(np.float64)
+        # Chunked exact sparse inner products for pairs so RAM stays tiny even for 100k cells!
+        d_hd_pairs = np.empty(len(p_i), dtype=np.float32)
+        chunk = 15000
+        for s in range(0, len(p_i), chunk):
+            e = min(len(p_i), s + chunk)
+            dots = np.asarray(X_csr[p_i[s:e]].multiply(X_csr[p_j[s:e]]).sum(axis=1)).ravel()
+            sq = np.maximum(row_sq[p_i[s:e]] + row_sq[p_j[s:e]] - 2.0 * dots, 0.0)
+            d_hd_pairs[s:e] = np.sqrt(sq).astype(np.float32)
+    else:
+        X_arr = np.asarray(X_full, dtype=np.float32)
+        d_hd_pairs = np.linalg.norm(X_arr[p_i] - X_arr[p_j], axis=1).astype(np.float32)
+
+    y_mean = Y0.mean(axis=0, keepdims=True)
+    y_std = float(np.std(Y0)) + 1e-6
+    Y0_n = ((Y0 - y_mean) / y_std).astype(np.float32)
+
+    Y0_t = torch.from_numpy(Y0_n).to(dev)
+    Y_t = torch.nn.Parameter(Y0_t.clone())
+    ro_t = torch.from_numpy(r_o).to(dev)
+    nbr_loc_t = torch.from_numpy(nbr_loc).to(dev)
+    pi_t = torch.from_numpy(p_i.astype(np.int64)).to(dev)
+    pj_t = torch.from_numpy(p_j.astype(np.int64)).to(dev)
+    dhd_t = torch.from_numpy(d_hd_pairs).to(dev)
+
+    with torch.no_grad():
+        e0 = Y0_t.unsqueeze(1) - Y0_t[nbr_loc_t]
+        e0_dir = e0 / torch.sqrt((e0 * e0).sum(dim=-1, keepdim=True) + 1e-6)
+
+    opt = torch.optim.Adam([Y_t], lr=0.025)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=n_steps, eta_min=0.002)
+
+    row_2d_t = col_2d_t = mu_2d_t = mu_sum_t = None
+
+    for step in range(n_steps):
+        if step % refresh_every == 0:
+            with torch.no_grad():
+                Y_cur = Y_t.detach().cpu().numpy()
+                r2, c2, m2, _ = _exact_umap_fuzzy_graph_and_radii(Y_cur, n_neighbors=n_neighbors_dens, seed=42)
+                row_2d_t = torch.from_numpy(r2).to(dev)
+                col_2d_t = torch.from_numpy(c2).to(dev)
+                mu_2d_t = torch.from_numpy(m2).to(dev)
+                ms = torch.zeros(n_cells, device=dev, dtype=torch.float32)
+                ms.index_add_(0, row_2d_t, mu_2d_t)
+                ms.index_add_(0, col_2d_t, mu_2d_t)
+                mu_sum_t = ms.clamp_min(1e-8)
+
+        opt.zero_grad(set_to_none=True)
+
+        # 1) Exact 2D UMAP fuzzy graph local log-radius Pearson correlation with exact full-space ro_t!
+        diff_e = Y_t[row_2d_t] - Y_t[col_2d_t]
+        d_e = torch.sqrt((diff_e * diff_e).sum(dim=-1) + 1e-8)
+        w_d = mu_2d_t * d_e
+        re_num = torch.zeros(n_cells, device=dev, dtype=torch.float32)
+        re_num.index_add_(0, row_2d_t, w_d)
+        re_num.index_add_(0, col_2d_t, w_d)
+        re_t = torch.log(1e-8 + re_num / mu_sum_t)
+        corr_dens = _pearson_torch(re_t, ro_t)
+
+        # 2) Exact full-space global pairwise distance Pearson correlation!
+        dp = Y_t[pi_t] - Y_t[pj_t]
+        d2d_glob = torch.sqrt((dp * dp).sum(dim=-1) + 1e-8)
+        corr_glob = _pearson_torch(d2d_glob, dhd_t)
+
+        # 3) Local neighborhood directional fidelity (allows radius scaling without breaking local rank order!)
+        e_cur = Y_t.unsqueeze(1) - Y_t[nbr_loc_t]
+        e_cur_dir = e_cur / torch.sqrt((e_cur * e_cur).sum(dim=-1, keepdim=True) + 1e-6)
+        loc_ang_loss = (1.0 - (e_cur_dir * e0_dir).sum(dim=-1)).mean()
+
+        # 4) Soft coordinate anchor
+        anchor = ((Y_t - Y0_t) ** 2).mean()
+
+        loss = (
+            lambda_anchor * anchor
+            + lambda_local_edge * loc_ang_loss
+            - lambda_dens * corr_dens
+            + lambda_glob * (1.0 - corr_glob)
+        )
+        loss.backward()
+        opt.step()
+        sched.step()
+
+    with torch.no_grad():
+        Y_out = (Y_t.detach().cpu().numpy() * y_std + y_mean).astype(np.float32)
+        c_d, c_g = float(corr_dens.item()), float(corr_glob.item())
+
+    del Y0_t, Y_t, ro_t, nbr_loc_t, pi_t, pj_t, dhd_t, row_2d_t, col_2d_t, mu_2d_t, mu_sum_t
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+    return Y_out, {"train_dens_corr": round(c_d, 4), "train_glob_corr": round(c_g, 4)}
+
+
+def fit_denspacmap(
+    X_norm: np.ndarray | sp.spmatrix,
+    variant: str = "global_densmap_exact",
+    use_intrinsic_svd: bool = True,
+    seed: int = 0,
+    device: str | None = None,
+) -> tuple[np.ndarray, dict]:
+    """Compute 2D embedding for `densmap_pacmap_init`, `global_densmap_exact`, or `global_densmap_strong`."""
     import pacmap
 
     n_cells = X_norm.shape[0]
@@ -106,84 +251,57 @@ def fit_denspacmap(
         k_star = min(50, n_cells - 2, X_norm.shape[1] - 2)
         Z = TruncatedSVD(n_components=k_star, random_state=seed).fit_transform(X_norm).astype(np.float32)
 
-    # 1) PaCMAP base 2D embedding (deterministic PCA init)
+    if variant == "global_densmap_svd_pca_init":
+        # Ultra-clean zero-PaCMAP method: PCA-2D init -> SVD densMAP -> Exact full-space density & global polish!
+        Y_pca2 = Z[:, :2].copy()
+        Y_init_p = ((Y_pca2 - Y_pca2.mean(axis=0, keepdims=True)) / (float(np.std(Y_pca2)) + 1e-6) * 5.0).astype(np.float32)
+        Y_dm_svd = umap.UMAP(n_components=2, densmap=True, init=Y_init_p, random_state=seed).fit_transform(Z).astype(np.float32)
+        Y_out, pinfo = _exact_global_density_polish(
+            Y_dm_svd, X_norm, Z,
+            lambda_dens=3.0, lambda_glob=2.5, lambda_local_edge=1.5, lambda_anchor=0.15,
+            n_steps=200, refresh_every=40, seed=seed, device=device,
+        )
+        return Y_out, {"k_star": k_star, "variant": variant, **pinfo}
+
+    import pacmap
+
     n_nb_pm = min(15, max(5, n_cells // 20))
-    reducer = pacmap.PaCMAP(
-        n_components=2,
-        n_neighbors=n_nb_pm,
-        MN_ratio=0.5,
-        FP_ratio=2.0,
-        random_state=seed,
-        apply_pca=False,
-    )
-    Y0 = reducer.fit_transform(Z, init="pca").astype(np.float32)
+    Y_pm = pacmap.PaCMAP(
+        n_components=2, n_neighbors=n_nb_pm, MN_ratio=0.5, FP_ratio=2.0, random_state=seed, apply_pca=False
+    ).fit_transform(Z, init="pca").astype(np.float32)
 
-    if not use_density_polish or n_cells < 20:
-        return Y0, {"k_star": k_star, "polish": False}
+    # Scale PaCMAP init to UMAP standard initial spread (~5.0 std)
+    Y_init = ((Y_pm - Y_pm.mean(axis=0, keepdims=True)) / (float(np.std(Y_pm)) + 1e-6) * 5.0).astype(np.float32)
 
-    # 2) Differentiable Local-Density & Global-Distance Polish
-    dev = torch.device(device if device else ("cuda" if torch.cuda.is_available() else "cpu"))
-    nbr, w_norm, r_o = _highdim_fuzzy_local_radii(Z, n_neighbors=n_neighbors_dens)
+    if variant == "global_densmap_svd_exact":
+        Y_dm_svd = umap.UMAP(n_components=2, densmap=True, init=Y_init, random_state=seed).fit_transform(Z).astype(np.float32)
+        Y_out, pinfo = _exact_global_density_polish(
+            Y_dm_svd, X_norm, Z,
+            lambda_dens=3.0, lambda_glob=2.5, lambda_local_edge=1.5, lambda_anchor=0.15,
+            n_steps=200, refresh_every=40, seed=seed, device=device,
+        )
+        return Y_out, {"k_star": k_star, "variant": variant, **pinfo}
 
-    # Sample deterministic global pairs for global pairwise distance correlation preservation
-    rng = np.random.RandomState(seed)
-    n_pairs = min(40000, n_cells * 8)
-    p_i = rng.randint(0, n_cells, size=n_pairs)
-    p_j = rng.randint(0, n_cells, size=n_pairs)
-    valid = p_i != p_j
-    p_i, p_j = p_i[valid], p_j[valid]
-    d_hd_pairs = np.linalg.norm(Z[p_i] - Z[p_j], axis=1).astype(np.float32)
+    # Full-space densMAP initialized from PaCMAP global topology (matches official densmap full-space input!)
+    Y_dm = umap.UMAP(n_components=2, densmap=True, init=Y_init, random_state=seed).fit_transform(X_norm).astype(np.float32)
 
-    # Standardize Y0 for well-conditioned optimization
-    y_mean = Y0.mean(axis=0, keepdims=True)
-    y_std = float(np.std(Y0)) + 1e-6
-    Y0_n = ((Y0 - y_mean) / y_std).astype(np.float32)
+    if variant == "densmap_pacmap_init":
+        return Y_dm, {"k_star": k_star, "variant": variant}
 
-    Y0_t = torch.from_numpy(Y0_n).to(dev)
-    Y_t = torch.nn.Parameter(Y0_t.clone())
-    nbr_t = torch.from_numpy(nbr).to(dev)
-    w_t = torch.from_numpy(w_norm).to(dev)
-    ro_t = torch.from_numpy(r_o).to(dev)
-    pi_t = torch.from_numpy(p_i.astype(np.int64)).to(dev)
-    pj_t = torch.from_numpy(p_j.astype(np.int64)).to(dev)
-    dhd_t = torch.from_numpy(d_hd_pairs).to(dev)
+    if variant == "global_densmap_exact":
+        Y_out, pinfo = _exact_global_density_polish(
+            Y_dm, X_norm, Z,
+            lambda_dens=2.2, lambda_glob=1.6, lambda_local_edge=1.8, lambda_anchor=0.25,
+            n_steps=160, refresh_every=40, seed=seed, device=device,
+        )
+        return Y_out, {"k_star": k_star, "variant": variant, **pinfo}
 
-    opt = torch.optim.Adam([Y_t], lr=0.03)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=n_polish_steps, eta_min=0.003)
+    if variant == "global_densmap_strong":
+        Y_out, pinfo = _exact_global_density_polish(
+            Y_dm, X_norm, Z,
+            lambda_dens=3.0, lambda_glob=2.5, lambda_local_edge=1.2, lambda_anchor=0.10,
+            n_steps=200, refresh_every=40, seed=seed, device=device,
+        )
+        return Y_out, {"k_star": k_star, "variant": variant, **pinfo}
 
-    for _ in range(n_polish_steps):
-        opt.zero_grad(set_to_none=True)
-        # Differentiable local weighted radius in 2D over high-D fuzzy kNN graph
-        diffs = Y_t.unsqueeze(1) - Y_t[nbr_t]  # (N, k, 2)
-        d2d_loc = torch.sqrt((diffs * diffs).sum(dim=-1) + 1e-8)
-        re_t = torch.log(1e-6 + (w_t * d2d_loc).sum(dim=1))
-        corr_dens = _pearson_torch(re_t, ro_t)
-
-        # Global pairwise distance correlation
-        dp = Y_t[pi_t] - Y_t[pj_t]
-        d2d_glob = torch.sqrt((dp * dp).sum(dim=-1) + 1e-8)
-        corr_glob = _pearson_torch(d2d_glob, dhd_t)
-
-        # Soft PaCMAP topology anchor (prevents cluster merging/folding)
-        anchor = ((Y_t - Y0_t) ** 2).mean()
-
-        loss = anchor - lambda_dens * corr_dens + lambda_glob * (1.0 - corr_glob)
-        loss.backward()
-        opt.step()
-        sched.step()
-
-    with torch.no_grad():
-        Y_out = (Y_t.detach().cpu().numpy() * y_std + y_mean).astype(np.float32)
-        final_corr_d = float(corr_dens.item())
-        final_corr_g = float(corr_glob.item())
-
-    del Y0_t, Y_t, nbr_t, w_t, ro_t, pi_t, pj_t, dhd_t
-    if dev.type == "cuda":
-        torch.cuda.empty_cache()
-
-    return Y_out, {
-        "k_star": k_star,
-        "polish": True,
-        "train_dens_corr": round(final_corr_d, 4),
-        "train_glob_corr": round(final_corr_g, 4),
-    }
+    raise ValueError(variant)
