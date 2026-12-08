@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sc-openbench"
+version = "0.1.0"
+description = "Principled, leakage-free, reproducible single-cell methods for Open Problems in Single-Cell Analysis."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "anndata>=0.10",
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "pandas>=2.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*"]

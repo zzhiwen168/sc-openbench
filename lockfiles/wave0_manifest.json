@@ -1,0 +1,783 @@
+{
+  "pinned_commits": {
+    "task_denoising": {
+      "sha": "6233222758328ceea11651cc6f3aeb11fe3ae396",
+      "date": "2025-11-06T13:57:27Z",
+      "message": "Make organism required (#35)"
+    },
+    "task_label_projection": {
+      "sha": "bb27cf1645e504e5b25c6e9478303a01bec4f83e",
+      "date": "2026-12-05T19:34:57Z",
+      "message": "Migrate R methods to anndataR (#50)"
+    },
+    "task_dimensionality_reduction": {
+      "sha": "360499d0a6a959b492dfbf3e7ebb9df7ea02078e",
+      "date": "2025-06-03T06:53:20Z",
+      "message": "Setup dependabot (#16)"
+    },
+    "task_predict_modality": {
+      "sha": "bc9313f98ac3d0f1b8e6915dbdf8926a95976d9d",
+      "date": "2026-11-03T14:12:02Z",
+      "message": "Fix CSR Spearman scores and pbmc_multiome failures, add a seed to all methods (#83)"
+    },
+    "task_perturbation_prediction": {
+      "sha": "626f94521fd236e6b79cc60696159172dd07d2bd",
+      "date": "2025-01-28T17:24:32Z",
+      "message": "Fix orcid (#85)"
+    },
+    "task_spatially_variable_genes": {
+      "sha": "0d69e531dca759a0f53d9fa1535514723f15eafd",
+      "date": "2024-10-11T11:21:00Z",
+      "message": "update submodule"
+    },
+    "datasets": {
+      "sha": "6bc6a59c4685c48255fbd188a410c994b0fc03ed",
+      "date": "2026-12-05T08:10:45Z",
+      "message": "Store spatial datasets as SpatialData (#30)"
+    }
+  },
+  "s3_resources_test": {
+    "resources_test/task_denoising/": [
+      {
+        "key": "resources_test/task_denoising/cxg_immune_cell_atlas/denoised.h5ad",
+        "size_mb": 2.57,
+        "etag": "de1e3e48e922471d1137bd088fe085b0",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_immune_cell_atlas/denoised.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_immune_cell_atlas/score.h5ad",
+        "size_mb": 0.02,
+        "etag": "d78abf043ba84c626c5f724409d886d2",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_immune_cell_atlas/score.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_immune_cell_atlas/state.yaml",
+        "size_mb": 0.0,
+        "etag": "76703b3c3cc46ec91ba746b2038057bc",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_immune_cell_atlas/state.yaml"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_immune_cell_atlas/test.h5ad",
+        "size_mb": 0.21,
+        "etag": "98be68b22c46f0449e87a6deaa0d8fb9",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_immune_cell_atlas/test.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_immune_cell_atlas/train.h5ad",
+        "size_mb": 0.56,
+        "etag": "b47c8cd88d4067904b7d9977c1541432",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_immune_cell_atlas/train.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_mouse_pancreas_atlas/denoised.h5ad",
+        "size_mb": 2.52,
+        "etag": "236c6b1f32fb4a11488e4de94ab4ca76",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_mouse_pancreas_atlas/denoised.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_mouse_pancreas_atlas/score.h5ad",
+        "size_mb": 0.02,
+        "etag": "d9c59c5973758a16b0d8b5c3cb9e80eb",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_mouse_pancreas_atlas/score.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_mouse_pancreas_atlas/state.yaml",
+        "size_mb": 0.0,
+        "etag": "155bed00fcf962676df8d120a2f1c1e0",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_mouse_pancreas_atlas/state.yaml"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_mouse_pancreas_atlas/test.h5ad",
+        "size_mb": 0.36,
+        "etag": "5bd07d58f8bfb072c17089a0a401673e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_mouse_pancreas_atlas/test.h5ad"
+      },
+      {
+        "key": "resources_test/task_denoising/cxg_mouse_pancreas_atlas/train.h5ad",
+        "size_mb": 1.18,
+        "etag": "dfc06992dfb714dd6a9ce53bea1c5d33",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_denoising/cxg_mouse_pancreas_atlas/train.h5ad"
+      }
+    ],
+    "resources_test/task_label_projection/": [
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/prediction.h5ad",
+        "size_mb": 0.03,
+        "etag": "e471f54ab94cb00e86f38b349832c7fb",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/prediction.h5ad"
+      },
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/score.h5ad",
+        "size_mb": 0.02,
+        "etag": "c89210217908562ed51b2ef9ebddc2dd",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/score.h5ad"
+      },
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/solution.h5ad",
+        "size_mb": 0.76,
+        "etag": "4d1d62ab42fc15b7db263c32ec53727f",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/solution.h5ad"
+      },
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/state.yaml",
+        "size_mb": 0.0,
+        "etag": "0e3d83f3478e14e4e4e58ca19c262572",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/state.yaml"
+      },
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/test.h5ad",
+        "size_mb": 0.73,
+        "etag": "6d3eb22a64e913219f466fdde9b89172",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/test.h5ad"
+      },
+      {
+        "key": "resources_test/task_label_projection/cxg_immune_cell_atlas/train.h5ad",
+        "size_mb": 1.36,
+        "etag": "ea717b6b2490b0b12400b322365b7558",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_label_projection/cxg_immune_cell_atlas/train.h5ad"
+      }
+    ],
+    "resources_test/task_dimensionality_reduction/": [
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/dataset.h5ad",
+        "size_mb": 3.56,
+        "etag": "c50258590484d8b1493b5a7459909548",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/dataset.h5ad"
+      },
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/embedding.h5ad",
+        "size_mb": 0.04,
+        "etag": "e173e0a1f5ae7bbb1cad3a5bc72c25da",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/embedding.h5ad"
+      },
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/processed_embedding.h5ad",
+        "size_mb": 1.54,
+        "etag": "f76bf11d178d3fb796fb6cdb766fa0ca",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/processed_embedding.h5ad"
+      },
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/score.h5ad",
+        "size_mb": 0.02,
+        "etag": "6a14f421ca97b29485056697a151ccc9",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/score.h5ad"
+      },
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/solution.h5ad",
+        "size_mb": 5.19,
+        "etag": "ab58d04c4418d881e1e090a8be2d7d62",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/solution.h5ad"
+      },
+      {
+        "key": "resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/state.yaml",
+        "size_mb": 0.0,
+        "etag": "5de8b065da82ff1edf5f8a17ba2a8f02",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_dimensionality_reduction/cxg_mouse_pancreas_atlas/state.yaml"
+      }
+    ],
+    "resources_test/task_predict_modality/": [
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/tensor.pt",
+        "size_mb": 6.63,
+        "etag": "df6b95cc117d11d0bad65a58b2d8b531",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/tensor.pt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/train_mod2.h5ad",
+        "size_mb": 0.02,
+        "etag": "074a9171a1ffab12114be8b241282924",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/train_mod2.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/transform.pkl",
+        "size_mb": 0.15,
+        "etag": "e857ea0fc42c4dc880ced1ecca81957f",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/novel/transform.pkl"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/senkin_tmp/predictions.h5ad",
+        "size_mb": 0.12,
+        "etag": "838b30c7e1fc7801c7754b5106376541",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/senkin_tmp/predictions.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/epoch=1-step=2.ckpt",
+        "size_mb": 10.44,
+        "etag": "76f253556f97755a56779b0d88f9cb5c-2",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/epoch=1-step=2.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/version_0/events.out.tfevents.1790755312.980b92d6127e.22.0",
+        "size_mb": 0.0,
+        "etag": "f56f8d020b4a8d8f4d6e54946e81e300",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/version_0/events.out.tfevents.1790755312.980b92d6127e.22.0"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_0/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/epoch=1-step=2.ckpt",
+        "size_mb": 10.44,
+        "etag": "f9345808a4b40ac1c8aa6b87034febea-2",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/epoch=1-step=2.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/version_0/events.out.tfevents.1790755312.980b92d6127e.22.1",
+        "size_mb": 0.0,
+        "etag": "4e0151d282e4d95e6995eb932416515d",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/version_0/events.out.tfevents.1790755312.980b92d6127e.22.1"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_1/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/epoch=1-step=4.ckpt",
+        "size_mb": 10.44,
+        "etag": "78b2c83d059f668733a750279264ba04-2",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/epoch=1-step=4.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/version_0/events.out.tfevents.1790755312.980b92d6127e.22.2",
+        "size_mb": 0.0,
+        "etag": "9a3f6857e5bbef775fd4bbcd1f3623fd",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/version_0/events.out.tfevents.1790755312.980b92d6127e.22.2"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_fold_2/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_ymean.npy",
+        "size_mb": 0.0,
+        "etag": "3dbd9422903de58591994d86c3c54ced",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/simple_mlp/GEX2ADT_ymean.npy"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/batch_singular_vectors.pickle",
+        "size_mb": 0.01,
+        "etag": "fb05f8385c6a92062d3932bcc1bc4503",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/batch_singular_vectors.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/mod2_var.parquet",
+        "size_mb": 0.0,
+        "etag": "8fccce3ad6ddaa041b0712ba1fc4215f",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/mod2_var.parquet"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/inputs_info.pickle",
+        "size_mb": 0.14,
+        "etag": "3721a5f30ea52f565b6ea99ff26038e2",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/inputs_info.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/model.pt",
+        "size_mb": 142.05,
+        "etag": "9c0ccc992b30f6d95e4a34234bc063aa-17",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/model.pt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/params.json",
+        "size_mb": 0.0,
+        "etag": "ef0243261d9dfa4d2a84cebb174bf3f3",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/model/params.json"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/pre_post_process.pickle",
+        "size_mb": 0.22,
+        "etag": "275a57809e96e1dc1e07c05c93aacf7e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/pre_post_process.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/task_info.json",
+        "size_mb": 0.0,
+        "etag": "77465a5da75cc1369affa8b255dd0bf4",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/models/ss_opm/task_info.json"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/prediction.h5ad",
+        "size_mb": 0.17,
+        "etag": "90e568197236b33ea125344183b9bc46",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/prediction.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/state.yaml",
+        "size_mb": 0.0,
+        "etag": "d6081f15c0c5e49939eff16b75356312",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/state.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/test_mod1.h5ad",
+        "size_mb": 0.08,
+        "etag": "eb0bc2fd3345c90acbc210a0bdf0ae9d",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/test_mod1.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/test_mod2.h5ad",
+        "size_mb": 0.2,
+        "etag": "09a382e3d5cf757bea6c07845bcf528b",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/test_mod2.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/train_mod1.h5ad",
+        "size_mb": 0.12,
+        "etag": "3859e6166fcbf1d06828536634161f6c",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/train_mod1.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/train_mod2.h5ad",
+        "size_mb": 0.39,
+        "etag": "277617f86d2a70fe33098c61bdda873d",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/normal/train_mod2.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/novel/tensor.pt",
+        "size_mb": 3.71,
+        "etag": "d930e56947bd2ebad93417d4ab4e6b3b",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/novel/tensor.pt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/novel/train_mod2.h5ad",
+        "size_mb": 0.02,
+        "etag": "2e19fdb1d5e4c684042fa55eb6512bab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/novel/train_mod2.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/epoch=1-step=2.ckpt",
+        "size_mb": 1.44,
+        "etag": "f4de6a7d93a0056ae704b9cd46172519",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/epoch=1-step=2.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.0",
+        "size_mb": 0.0,
+        "etag": "95fc41123aa00801c28b352c883a2e09",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.0"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_0/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/epoch=1-step=2.ckpt",
+        "size_mb": 1.44,
+        "etag": "acbf932c50dc5e4c40d0997e66e3505a",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/epoch=1-step=2.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.1",
+        "size_mb": 0.0,
+        "etag": "8f2c3f249612da9e245bd91142d1ef9e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.1"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_1/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/epoch=1-step=4.ckpt",
+        "size_mb": 1.44,
+        "etag": "b49853cf3b44157c57c05c11acbfc118",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/epoch=1-step=4.ckpt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.2",
+        "size_mb": 0.0,
+        "etag": "b0fa4dfd6409025c1828e76262bdba08",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/version_0/events.out.tfevents.1790756130.a86e7c38739e.22.2"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/version_0/hparams.yaml",
+        "size_mb": 0.0,
+        "etag": "8a80554c91d9fca8acb82f023de02f11",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_fold_2/version_0/hparams.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_ymean.npy",
+        "size_mb": 0.0,
+        "etag": "d1320d814292c6f0579b6b9e762ea037",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/simple_mlp/ADT2GEX_ymean.npy"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/batch_singular_vectors.pickle",
+        "size_mb": 0.01,
+        "etag": "944ea9dd1502fca7c28e8d1ffe355192",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/batch_singular_vectors.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/mod2_var.parquet",
+        "size_mb": 0.0,
+        "etag": "172c4ed79906b86bde1ba19bbb4b91d5",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/mod2_var.parquet"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/inputs_info.pickle",
+        "size_mb": 0.14,
+        "etag": "c85628ae4af76441e6515b15490ad587",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/inputs_info.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/model.pt",
+        "size_mb": 142.05,
+        "etag": "c319152aa1724ed5944440ff6dfa9177-17",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/model.pt"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/params.json",
+        "size_mb": 0.0,
+        "etag": "ef0243261d9dfa4d2a84cebb174bf3f3",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/model/params.json"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/pre_post_process.pickle",
+        "size_mb": 0.22,
+        "etag": "7f60f4e5f71b7a14fb0660d93eb84939",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/pre_post_process.pickle"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/task_info.json",
+        "size_mb": 0.0,
+        "etag": "d80bcaedb807c5ea3abff4e4cecf1d1f",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/models/ss_opm/task_info.json"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/prediction.h5ad",
+        "size_mb": 0.13,
+        "etag": "4952cc1026ba94b0a8dd22cdf3d613c9",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/prediction.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/state.yaml",
+        "size_mb": 0.0,
+        "etag": "faba9e5fc7063a01247d416885458c7f",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/state.yaml"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/test_mod1.h5ad",
+        "size_mb": 0.2,
+        "etag": "d923fc6d087be37c84daebae2c8e244a",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/test_mod1.h5ad"
+      },
+      {
+        "key": "resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/test_mod2.h5ad",
+        "size_mb": 0.08,
+        "etag": "adf2d7cac9e05f082a68b733c3e5fadf",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/task_predict_modality/openproblems_neurips2021/bmmc_cite/swap/test_mod2.h5ad"
+      }
+    ],
+    "resources_test/common/": [
+      {
+        "key": "resources_test/common/",
+        "size_mb": 0.0,
+        "etag": "d41d8cd98f00b204e9800998ecf8427e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/.zattrs",
+        "size_mb": 0.01,
+        "etag": "23071a00647c07d00175ac1dcc93008c",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/.zattrs"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/0/.zarray",
+        "size_mb": 0.0,
+        "etag": "93c43c45bbc092a3ed6082aeec2324ec",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/0/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/0/0/0/0",
+        "size_mb": 5.03,
+        "etag": "eb7e8d05450abb1001fefbefb0cf2602",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/0/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/1/.zarray",
+        "size_mb": 0.0,
+        "etag": "45f660e1624bd56c989b0aacc03af259",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/1/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/1/0/0/0",
+        "size_mb": 1.33,
+        "etag": "7c766fe05a54c37a220d2b3a280f7988",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/1/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/2/.zarray",
+        "size_mb": 0.0,
+        "etag": "19141416632a0c20ca6dc96f6f866560",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/2/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/2/0/0/0",
+        "size_mb": 0.36,
+        "etag": "6dd4a5973cdaee17e8d389a504390a20",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/2/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/3/.zarray",
+        "size_mb": 0.0,
+        "etag": "961121a274ac9d08a79c63ca96473587",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/3/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/3/0/0/0",
+        "size_mb": 0.1,
+        "etag": "670fba9f27550c23469215cfb6f80190",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/3/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/4/.zarray",
+        "size_mb": 0.0,
+        "etag": "d889d48ef35d475624781cf9a5c4c2e0",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/4/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/4/0/0/0",
+        "size_mb": 0.03,
+        "etag": "c0bfc5087f14630a70af3ba388568214",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep1_image/4/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/.zattrs",
+        "size_mb": 0.01,
+        "etag": "17a76eaaba18894b2a8fa1b2c331948c",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/.zattrs"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/0/.zarray",
+        "size_mb": 0.0,
+        "etag": "93c43c45bbc092a3ed6082aeec2324ec",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/0/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/0/0/0/0",
+        "size_mb": 4.99,
+        "etag": "bdaff1752346b6d290a39a03450bb087",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/0/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/1/.zarray",
+        "size_mb": 0.0,
+        "etag": "45f660e1624bd56c989b0aacc03af259",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/1/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/1/0/0/0",
+        "size_mb": 1.31,
+        "etag": "ec2a0602e876b0d3309de187f3351f91",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/1/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/2/.zarray",
+        "size_mb": 0.0,
+        "etag": "19141416632a0c20ca6dc96f6f866560",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/2/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/2/0/0/0",
+        "size_mb": 0.35,
+        "etag": "c774ad372ac3598c218d71e21f1ef856",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/2/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/3/.zarray",
+        "size_mb": 0.0,
+        "etag": "961121a274ac9d08a79c63ca96473587",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/3/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/3/0/0/0",
+        "size_mb": 0.1,
+        "etag": "b47012d8a75239002f21289b7025b42e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/3/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/4/.zarray",
+        "size_mb": 0.0,
+        "etag": "d889d48ef35d475624781cf9a5c4c2e0",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/4/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/4/0/0/0",
+        "size_mb": 0.03,
+        "etag": "05a3aef33d499375434ec25fa2332e4c",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep2_image/4/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/.zattrs",
+        "size_mb": 0.01,
+        "etag": "3a4097d8ab31c2f020f9af0e09638377",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/.zattrs"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/0/.zarray",
+        "size_mb": 0.0,
+        "etag": "93c43c45bbc092a3ed6082aeec2324ec",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/0/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/0/0/0/0",
+        "size_mb": 4.96,
+        "etag": "c4e0573fb875ea931d9b4869236924bd",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/0/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/1/.zarray",
+        "size_mb": 0.0,
+        "etag": "45f660e1624bd56c989b0aacc03af259",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/1/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/1/0/0/0",
+        "size_mb": 1.3,
+        "etag": "24f08934aa8f9c4496f96e2b77e4922b",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/1/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/2/.zarray",
+        "size_mb": 0.0,
+        "etag": "19141416632a0c20ca6dc96f6f866560",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/2/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/2/0/0/0",
+        "size_mb": 0.35,
+        "etag": "459462b0927e98f92d8bbac936b22c23",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/2/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/3/.zarray",
+        "size_mb": 0.0,
+        "etag": "961121a274ac9d08a79c63ca96473587",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/3/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/3/0/0/0",
+        "size_mb": 0.1,
+        "etag": "fdc17a64a5edaf927ab8eda2606ed58c",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/3/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/4/.zarray",
+        "size_mb": 0.0,
+        "etag": "d889d48ef35d475624781cf9a5c4c2e0",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/4/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/4/0/0/0",
+        "size_mb": 0.03,
+        "etag": "4458cb256f88516ccf437e6bf5041bcc",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/images/rep3_image/4/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/.zattrs",
+        "size_mb": 0.0,
+        "etag": "6bd13044c43d4cd7a452a1cd78e3dd54",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/.zattrs"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/.zattrs",
+        "size_mb": 0.01,
+        "etag": "5d0a6b131bc0278c394f9a1346290bc4",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/.zattrs"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/.zgroup",
+        "size_mb": 0.0,
+        "etag": "e20297935e73dd0154104d4ea53040ab",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/.zgroup"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/0/.zarray",
+        "size_mb": 0.0,
+        "etag": "7b0ce96d92504888a6d72c79d624e373",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/0/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/0/0/0",
+        "size_mb": 0.58,
+        "etag": "bf3c3966368e91ccf9d33eef1a33303d",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/0/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/1/.zarray",
+        "size_mb": 0.0,
+        "etag": "b61ef1e047c736564c5eb90865dbbbba",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/1/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/1/0/0",
+        "size_mb": 0.27,
+        "etag": "d113698b21cd5aa50792cf4ea96a964e",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/1/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/2/.zarray",
+        "size_mb": 0.0,
+        "etag": "def3a51372e21b7bcc4d455383feac66",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/2/.zarray"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/2/0/0",
+        "size_mb": 0.13,
+        "etag": "6116a8d03dc37c1ba4e857edf2352dec",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/2/0/0"
+      },
+      {
+        "key": "resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/3/.zarray",
+        "size_mb": 0.0,
+        "etag": "5ae882a660c020817c94d9c0839bfbcd",
+        "url": "https://openproblems-data.s3.us-west-2.amazonaws.com/resources_test/common/2023_10x_mouse_brain_xenium/dataset.zarr/labels/rep1_cell/3/.zarray"
+      }
+    ]
+  }
+}
