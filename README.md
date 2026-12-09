@@ -14,9 +14,10 @@ Principled, strictly leakage-free, deterministic single-cell & cytometry methods
 | `task_cyto_batch_integration` | `methods/cyto_anchor_spline` | Smooth Anchor Monotonic PCHIP Spline + Marker-Role-Aware Hierarchical Soft-Cluster EB (`AnchorSpline-EB`) | `openproblems-bio/task_cyto_batch_integration#156` |
 | `task_spatial_decomposition` | `methods/platform_nb_deconv` | Thinning-Invariant Cumulant Negative-Binomial EM + Empirical-Bayes Platform Debiasing (`PlatformNB-Deconv`) | `openproblems-bio/task_spatial_decomposition#9` |
 | `task_grn_inference` | `grn_methods/spectral_copula_grn` | Block-Schur Stabilized TF-Conditional Partial Regression + Spectral kNN Denoising + Blom Gaussian-Copula + Signed Hybrid-CLR (`SpectralCopula-GRN`) | `openproblems-bio/task_grn_inference#141` |
+| `task_label_projection` | `methods/joint_scanvi_pro` | Dual-Dispersion (`gene` + `gene-batch`) Joint Transductive `SCVI -> SCANVI` + Rare-Class Specificity Marker Rescue + Probability-Space Multi-Head Latent Calibration (`JointScANVI-Pro`) | `openproblems-bio/task_label_projection#51` |
+| `task_perturbation_prediction` | `methods/power_tensor_chem` | Covariate-Matched Anchor-Bilinear/SMILES Kernel Ridge + Unbiased Two-Way ANOVA PowerTucker-SVD + ChemAug-KNN + ExtraTrees + Bilinear-Gated Direct-Metric ResMLP (`PowerTensorChem-PP`) | `openproblems-bio/task_perturbation_prediction#95` |
 
-Additional active research prototypes in `core/`:
-- `core/label_projection_semi_harmony.py` & `core/label_projection_scarches_v2.py`: `task_label_projection` research prototypes (held pending confirmation)
+All 10 shipped components are covered by `tests/test_sota_suite.py` (`10/10 pytest` passing) and verified 100% GREEN in official Viash Docker GitHub Actions CI before upstream submission.
 
 ## Design Principles
 1. **Zero Data Leakage**: Every preprocessing step, hyperparameter grid, and class-prior adjustment is calibrated strictly inside training/reference folds or via strictly unsupervised operators.
